@@ -179,6 +179,11 @@ $("btn-login").addEventListener("click", async () => {
   $("btn-login").disabled = true;
   try { await start(); } catch (e) { say(e.message || String(e), "err"); $("btn-login").disabled = false; }
 });
+// 시트 메뉴 「🚀 빠른 작업대 열기」가 주소 # 뒤에 시트 ID 를 붙여 연다. # 뒤는 서버로 가지 않고, 읽은 뒤 주소에서 지운다
+{
+  const m = /(?:^#|&)sheet=([A-Za-z0-9_-]{20,})/.exec(location.hash);
+  if (m) { $("sheet-url").value = m[1]; history.replaceState(null, "", location.pathname + location.search); }
+}
 if (localStorage.getItem(STORE_KEY)) {
   $("remember").checked = true;
   $("sheet-url").placeholder = "기억해 둔 시트로 연결합니다 (바꾸려면 새 주소를 붙여 넣기)";
